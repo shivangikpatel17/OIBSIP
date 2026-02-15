@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Osis-number-guessing-impl" default="default">
+    <target name="default" depends="run" description="Build and run the project."/>
+    <target name="run" depends="jar" description="Run the project.">
+        <java jar="${dist.jar}" fork="true"/>
+    </target>
+    <target name="jar" depends="compile" description="Build JAR.">
+        <mkdir dir="${dist.dir}"/>
+        <jar destfile="${dist.jar}" basedir="${build.classes.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+    </target>
+    <target name="compile" depends="init" description="Compile sources.">
+        <mkdir dir="${build.classes.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${build.classes.dir}" 
+               source="${javac.source}" target="${javac.target}" 
+               includeantruntime="false" encoding="${source.encoding}"/>
+    </target>
+    <target name="clean" description="Clean build artifacts.">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+    <target name="init">
+        <property file="nbproject/project.properties"/>
+        <mkdir dir="${build.dir}"/>
+    </target>
+</project>
